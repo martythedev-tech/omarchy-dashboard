@@ -2184,6 +2184,10 @@ class AlertsTests(unittest.TestCase):
         self.assertTrue(dash.alerts({'updateState': 'behind', 'versionChange': False}), 'not known to be docs-only')
         self.assertFalse(dash.alerts({'updateState': 'behind', 'held': True}))
         self.assertFalse(dash.alerts({'updateState': 'dirty'}))
+        self.assertFalse(dash.alerts({'kind': 'plugin', 'enabled': False, 'updateState': 'behind', 'codeChange': True}),
+                         'an off plugin shows only OFF, so it must not count')
+        self.assertTrue(dash.alerts({'kind': 'plugin', 'enabled': True, 'updateState': 'behind'}))
+        self.assertTrue(dash.alerts({'kind': 'app', 'enabled': False, 'updateState': 'behind'}), 'apps have no off switch')
 
     def test_no_notification_for_a_same_version_commit(self):
         with patch.object(dash, 'run', return_value=(0, '', '')) as run_mock:

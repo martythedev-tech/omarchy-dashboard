@@ -1418,10 +1418,16 @@ def cmd_terminal_update(args):
 
 def alerts(item):
     """Whether an item belongs in the bar badge and the notification: it can be updated,
-    is not held, and is not quiet. An update whose incoming version could not be read
-    still alerts."""
+    is not held, is not a plugin you turned off, and is not quiet. An update whose
+    incoming version could not be read still alerts. An off plugin's row shows only OFF,
+    so counting it left a badge with nothing in the panel to act on."""
     return (item.get('updateState') in UPDATABLE_STATES and not item.get('held')
-            and not quiet(item))
+            and not is_off(item) and not quiet(item))
+
+
+def is_off(item):
+    """A plugin you turned off. Apps have no off switch. Mirrors isOff() in Model.js."""
+    return item.get('kind') != 'app' and item.get('enabled') is False
 
 
 def quiet(item):

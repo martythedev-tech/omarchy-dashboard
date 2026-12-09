@@ -251,6 +251,9 @@ assert.equal(ctx.alerts({updateState: 'behind', versionChange: false, codeChange
 assert.equal(ctx.alerts({updateState: 'behind', versionChange: true}), true);
 assert.equal(ctx.alerts({updateState: 'behind', versionChange: false, codeChange: true}), true, 'same version, code changed');
 assert.equal(ctx.alerts({updateState: 'behind', versionChange: false}), true, 'not known to be docs-only');
+assert.equal(ctx.alerts({kind: 'plugin', enabled: false, updateState: 'behind', codeChange: true}), false, 'off plugin shows only OFF');
+assert.equal(ctx.alerts({kind: 'app', enabled: false, updateState: 'behind'}), true, 'apps have no off switch');
+assert.equal(ctx.badgeCount([{kind: 'plugin', enabled: false, updateState: 'behind'}, {kind: 'plugin', enabled: true, updateState: 'behind'}]), 1);
 assert.equal(ctx.behindLabel({updateState: 'behind', behind: 8, versionChange: false, codeChange: true}), 'same version, code changes');
 assert.equal(ctx.stripeKey({kind: 'plugin', updateState: 'behind', versionChange: false, codeChange: true}), 'behind');
 assert.equal(ctx.alerts({updateState: 'behind'}), true, 'unknown still alerts');

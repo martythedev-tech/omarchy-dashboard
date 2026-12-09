@@ -60,10 +60,16 @@ function quiet(item) {
     return !!item && item.versionChange === false && item.codeChange === false
 }
 
-// Whether an item belongs in the bar badge (and its pulse): updatable, not held, and
-// not quiet. Mirrors alerts() in dashboard.py.
+// Whether an item belongs in the bar badge (and its pulse): updatable, not held, not a
+// plugin you turned off (its row shows only OFF, so there is nothing to act on), and not
+// quiet. Mirrors alerts() in dashboard.py.
 function alerts(item) {
-    return canUpdate(item) && !quiet(item)
+    return canUpdate(item) && !isOff(item) && !quiet(item)
+}
+
+// A plugin you turned off. Apps have no off switch. Mirrors is_off() in dashboard.py.
+function isOff(item) {
+    return !!item && item.kind !== 'app' && item.enabled === false
 }
 
 function badgeCount(items) {
